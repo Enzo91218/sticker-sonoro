@@ -4,9 +4,9 @@ export type StickerMode =
   | 'image-audio'
   /** GIF animado + audio aparte (hasta 10 s). */
   | 'gif-audio'
-  /** Video con su propio sonido (hasta 5 s). */
+  /** Video con su propio sonido (hasta 10 s). */
   | 'video-own-audio'
-  /** Video + otro audio (hasta 5 s). */
+  /** Video + otro audio (hasta 10 s). */
   | 'video-custom-audio';
 
 export type OutputKind = 'sticker-image' | 'sticker-video' | 'sticker-animated' | 'audio';

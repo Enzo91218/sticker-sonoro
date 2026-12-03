@@ -19,8 +19,8 @@ Eliges qué quieres y la app deja todo listo con los límites de WhatsApp:
 | --- | --- | --- |
 | **Imagen + audio** | una imagen (PNG, JPG, WebP) y un audio | sticker WebP 512×512 (≤ 100 KB) + audio recortado a **10 s** |
 | **GIF + audio** | un GIF animado y un audio | sticker WebP **animado** 512×512 (≤ 500 KB, hasta 10 s de animación, con transparencia) + audio recortado a **10 s** |
-| **Video con su sonido** | un video | sticker MP4 512×512 (≤ 500 KB) + su audio, recortados a **5 s** |
-| **Video + otro audio** | un video y un audio | sticker MP4 sin sonido + el audio que elegiste, recortados a **5 s** |
+| **Video con su sonido** | un video | sticker MP4 512×512 (≤ 500 KB) + su audio, recortados a **10 s** |
+| **Video + otro audio** | un video y un audio | sticker MP4 sin sonido + el audio que elegiste, recortados a **10 s** |
 
 - Eliges el tramo exacto con dos controles (inicio y duración) y lo puedes escuchar antes de crear.
 - Encuadre a elección: **llenar el cuadro** (recorta bordes) o **mostrar todo**.
@@ -42,7 +42,7 @@ WhatsApp no guarda el audio dentro del archivo `.webp`: lo manda dentro del mens
 3. Elige el sticker que guardaste.
 4. Toca el ícono de sonido y elige el archivo de audio.
 
-> **Nota:** los stickers con audio están llegando a WhatsApp de a poco (noviembre de 2026) y Meta todavía no publicó el formato interno. Por eso la app genera los archivos que pide el creador de stickers de WhatsApp, en lugar de un formato propio. Los límites (10 s, 5 s, 512 px, 100 KB, 500 KB) están en un solo archivo, [`src/domain/limits.ts`](src/domain/limits.ts), por si WhatsApp los cambia.
+> **Nota:** los stickers con audio están llegando a WhatsApp de a poco (noviembre de 2026) y Meta todavía no publicó el formato interno. Por eso la app genera los archivos que pide el creador de stickers de WhatsApp, en lugar de un formato propio. Los límites (10 s, 512 px, 100 KB, 500 KB) están en un solo archivo, [`src/domain/limits.ts`](src/domain/limits.ts), por si WhatsApp los cambia.
 
 ## Descargas
 
@@ -140,12 +140,6 @@ Luego, en GitHub → *Settings → Secrets and variables → Actions*, crea:
 | `ANDROID_KEY_PASSWORD` | contraseña de la clave |
 
 Guarda el `.jks` en un lugar seguro y **nunca** lo subas al repositorio (ya está en `.gitignore`).
-
-## Cambiar el creador
-
-```bash
-npm run set-author -- "Tu Nombre" tu-usuario-github
-```
 
 ## Licencia
 

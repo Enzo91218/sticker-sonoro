@@ -35,7 +35,7 @@ export class CreateSticker {
     return { mode: 'image-audio', files: [sticker, sound] };
   }
 
-  /** Video con su propio sonido (hasta 5 s). */
+  /** Video con su propio sonido (hasta 10 s). */
   async fromVideo(video: Segment, fit: Fit, onProgress?: ProgressFn): Promise<StickerBundle> {
     const name = stickerBaseName();
     const range = await resolveRange(this.media, video, STICKER_LIMITS.videoMaxSeconds, 'both');
@@ -44,7 +44,7 @@ export class CreateSticker {
     return { mode: 'video-own-audio', files: [sticker, sound] };
   }
 
-  /** Video + otro audio (ambos recortados a 5 s). */
+  /** Video + otro audio (ambos recortados a 10 s). */
   async fromVideoWithAudio(video: Segment, audio: Segment, fit: Fit, onProgress?: ProgressFn): Promise<StickerBundle> {
     const name = stickerBaseName();
     const max = STICKER_LIMITS.videoMaxSeconds;

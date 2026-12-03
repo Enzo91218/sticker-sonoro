@@ -1,6 +1,6 @@
 {
   "name": "sticker-sonoro",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Crea stickers con audio para WhatsApp desde Windows y Android.",
   "scripts": {
     "dev": "vite",
@@ -8,8 +8,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc",
-    "tauri": "tauri",
-    "set-author": "node scripts/set-author.mjs"
+    "tauri": "tauri"
   },
   "author": "Enzoim1",
   "license": "MIT",

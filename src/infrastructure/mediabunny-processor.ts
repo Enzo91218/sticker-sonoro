@@ -33,7 +33,27 @@ export const ANIMATION_ATTEMPTS = [
   { size: 384, fps: 10, quality: 0.4 },
   { size: 320, fps: 10, quality: 0.35 },
   { size: 320, fps: 8, quality: 0.25 },
+  // Para clips largos (hasta 10 s) con mucho movimiento.
+  { size: 256, fps: 8, quality: 0.3 },
+  { size: 256, fps: 6, quality: 0.25 },
 ];
+
+type Attempt = (typeof ANIMATION_ATTEMPTS)[number];
+
+/**
+ * Siguiente intento que tiene chance de entrar en el límite, estimando el peso por
+ * cuadros × píxeles × calidad. Así un clip de 10 s no se recodifica entero en cada paso.
+ * El margen (1.3) cubre que la estimación es aproximada.
+ */
+export function nextAttemptIndex(attempts: readonly Attempt[], failed: number, bytes: number, limit: number): number {
+  const from = attempts[failed];
+  for (let i = failed + 1; i < attempts.length; i++) {
+    const to = attempts[i];
+    const estimate = bytes * (to.fps / from.fps) * (to.size / from.size) ** 2 * (to.quality / from.quality);
+    if (estimate <= limit * 1.3) return i;
+  }
+  return attempts.length - 1 > failed ? attempts.length - 1 : -1;
+}
 
 /**
  * Procesa audio y video con Mediabunny, que usa los codificadores de hardware del
@@ -111,7 +131,11 @@ export class MediabunnyProcessor implements MediaProcessor {
       if (!track) throw new StickerError('no-video-track', 'Ese archivo no es un video.');
       if (!(await track.canDecode())) throw new StickerError('unsupported-file', 'No se puede leer el video de ese archivo.');
 
-      for (const [n, attempt] of ANIMATION_ATTEMPTS.entries()) {
+      const total = ANIMATION_ATTEMPTS.length;
+      // Clips largos: arranca con menos cuadros por segundo.
+      let n = range.duration > 6 ? 1 : 0;
+      while (n >= 0) {
+        const attempt = ANIMATION_ATTEMPTS[n];
         const sink = new CanvasSink(track, { width: attempt.size, height: attempt.size, fit, alpha: true, poolSize: 1 });
         const step = 1 / attempt.fps;
         const times: number[] = [];
@@ -123,7 +147,7 @@ export class MediabunnyProcessor implements MediaProcessor {
           // Si falta un cuadro (p. ej. antes del primero), repite el anterior.
           const frame: Uint8Array | null = wrapped ? await canvasToWebp(wrapped.canvas, attempt.quality) : last;
           if (frame) frames.push((last = frame));
-          onProgress?.((n + frames.length / times.length) / ANIMATION_ATTEMPTS.length);
+          onProgress?.(Math.min(0.99, (n + frames.length / times.length) / total));
         }
         if (!frames.length) throw new StickerError('unsupported-file', 'No se pudieron leer cuadros del video.');
 
@@ -139,6 +163,7 @@ export class MediabunnyProcessor implements MediaProcessor {
             height: attempt.size,
           };
         }
+        n = nextAttemptIndex(ANIMATION_ATTEMPTS, n, data.byteLength, STICKER_LIMITS.animatedMaxBytes);
       }
       throw new StickerError('too-large', 'No se pudo dejar el sticker animado por debajo de 500 KB. Prueba un tramo más corto.');
     } finally {

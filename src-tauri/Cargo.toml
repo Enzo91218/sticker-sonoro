@@ -1,6 +1,6 @@
 [package]
 name = "sticker-sonoro"
-version = "1.0.1"
+version = "1.0.2"
 description = "Crea stickers con audio para WhatsApp"
 authors = ["Enzoim1"]
 license = "MIT"

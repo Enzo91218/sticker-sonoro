@@ -10,8 +10,8 @@ export const STICKER_LIMITS = {
   sizePx: 512,
   /** Audio máximo de un sticker de imagen. */
   imageAudioMaxSeconds: 10,
-  /** Duración máxima de un sticker de video (y de su audio). */
-  videoMaxSeconds: 5,
+  /** Duración máxima de un sticker de video y de su audio (WhatsApp: animación de hasta 10 s). */
+  videoMaxSeconds: 10,
   /** Duración máxima de la animación de un GIF (el audio usa el límite de imagen). */
   gifMaxSeconds: 10,
   /** Peso máximo de un sticker estático. */
