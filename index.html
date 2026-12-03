@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>Sticker Sonoro</title>
+  </head>
+  <body>
+    <header class="top">
+      <img src="/icon.svg" alt="" width="32" height="32" />
+      <h1>Sticker Sonoro</h1>
+    </header>
+
+    <main>
+      <nav class="modes" role="tablist" aria-label="Tipo de sticker">
+        <button role="tab" data-mode="image-audio" aria-selected="true">
+          <strong>Imagen + audio</strong><span>hasta 10 s</span>
+        </button>
+        <button role="tab" data-mode="gif-audio" aria-selected="false">
+          <strong>GIF + audio</strong><span>hasta 10 s</span>
+        </button>
+        <button role="tab" data-mode="video-own-audio" aria-selected="false">
+          <strong>Video con su sonido</strong><span>hasta 5 s</span>
+        </button>
+        <button role="tab" data-mode="video-custom-audio" aria-selected="false">
+          <strong>Video + otro audio</strong><span>hasta 5 s</span>
+        </button>
+      </nav>
+
+      <section class="card" id="visual-card">
+        <h2><span class="step">1</span> <span id="visual-title">Elige la imagen</span></h2>
+        <label class="drop" id="visual-drop">
+          <input type="file" id="visual-input" hidden />
+          <div class="drop-empty">
+            <span class="drop-icon" aria-hidden="true">＋</span>
+            <span id="visual-hint">Toca o arrastra una imagen</span>
+          </div>
+          <div class="preview checker" hidden>
+            <img id="visual-img" alt="Vista previa" hidden />
+            <video id="visual-video" playsinline muted loop hidden></video>
+          </div>
+        </label>
+        <div class="fit" role="radiogroup" aria-label="Encuadre">
+          <label><input type="radio" name="fit" value="cover" checked /> Llenar el cuadro</label>
+          <label><input type="radio" name="fit" value="contain" /> Mostrar todo</label>
+        </div>
+        <div class="trim" id="video-trim" hidden></div>
+      </section>
+
+      <section class="card" id="audio-card">
+        <h2><span class="step">2</span> Elige el audio</h2>
+        <label class="drop drop-small" id="audio-drop">
+          <input type="file" id="audio-input" accept="audio/*,video/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.flac" hidden />
+          <div class="drop-empty">
+            <span class="drop-icon" aria-hidden="true">♪</span>
+            <span>Toca o arrastra un audio (o un video para usar su sonido)</span>
+          </div>
+          <div class="file-name" hidden></div>
+        </label>
+        <audio id="audio-el" preload="metadata" hidden></audio>
+        <div class="trim" id="audio-trim" hidden></div>
+      </section>
+
+      <section class="card wa" id="wa-card">
+        <h2><span class="step">3</span> Enviar con el audio incluido</h2>
+        <p class="muted small">
+          La app se conecta a WhatsApp como dispositivo vinculado y envía el sticker con el sonido ya puesto.
+          Es un cliente <b>no oficial</b>: usa un número secundario.
+        </p>
+        <div id="wa-body"></div>
+      </section>
+
+      <button class="primary" id="create" disabled>Solo crear los archivos</button>
+      <div class="progress" id="progress" hidden><div></div></div>
+      <p class="error" id="error" role="alert" hidden></p>
+
+      <section class="card result" id="result" hidden>
+        <h2>¡Listo!</h2>
+        <div class="result-preview checker" id="result-preview"></div>
+        <ul class="files" id="files"></ul>
+        <details>
+          <summary>Cómo ponerlo en WhatsApp</summary>
+          <ol>
+            <li>Guarda los dos archivos en tu teléfono.</li>
+            <li>En un chat, abre los stickers y toca <b>Crear</b>.</li>
+            <li>Elige el sticker que guardaste.</li>
+            <li>Toca el ícono de sonido y elige el archivo de audio.</li>
+          </ol>
+          <p class="muted">La función de stickers con audio está llegando de a poco. Si todavía no ves la opción de sonido, actualiza WhatsApp.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <span id="credits"></span>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

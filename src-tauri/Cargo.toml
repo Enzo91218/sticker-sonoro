@@ -1,0 +1,36 @@
+[package]
+name = "sticker-sonoro"
+version = "1.0.1"
+description = "Crea stickers con audio para WhatsApp"
+authors = ["Enzoim1"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+# El nombre distinto evita choques con el binario en Windows.
+name = "sticker_sonoro_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["sync", "time"] }
+log = "0.4"
+env_logger = { version = "0.11", default-features = false, features = ["auto-color", "humantime"] }
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+# Cliente NO oficial de WhatsApp Web. Fijado a un commit concreto porque el soporte
+# de stickers con audio (PR #2110) todavía no está en una versión publicada.
+whatsapp-rust = { git = "https://github.com/oxidezap/whatsapp-rust", rev = "91fbb7872e273d8071fe5e5d6d30b28edb16188b" }
+
+# Binarios lo más chicos posible.
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

@@ -1,0 +1,23 @@
+# Dependencias y builds
+node_modules/
+dist/
+src-tauri/target/
+# Proyecto Android generado (se crea en CI con `tauri android init`)
+src-tauri/gen/
+
+# Claves de firma: nunca al repositorio
+*.jks
+*.keystore
+keystore.properties
+
+# Varios
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.claude/
+
+instaladores/
